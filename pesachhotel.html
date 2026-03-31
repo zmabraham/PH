@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Pesach Hotel 5786</title>
+    <style>
+        :root {
+            /* Premium Brand Guide Colors */
+            --primary-color: #0A2342; /* Deep Navy */
+            --accent-color: #D4AF37;  /* Metallic Gold */
+            --bg-color: #FDFBF7;      /* Soft Cream */
+            --card-bg: #FFFFFF;       /* Pure White */
+            --text-color: #2C3E50;    /* Dark Slate */
+            --border-color: #EAE3D2;  /* Warm Light Gray */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-bottom: 6px solid var(--accent-color);
+        }
+
+        .logo {
+            max-width: 250px;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 2px solid var(--accent-color);
+        }
+
+        h1 { margin: 0; font-size: 2.8rem; letter-spacing: 1px; }
+        .tagline { font-style: italic; color: var(--accent-color); margin-top: 0.5rem; font-size: 1.1rem; }
+
+        .container {
+            max-width: 950px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        h2 { color: var(--primary-color); margin-top: 0; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        h3 { color: #b5952f; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-top: 1.5rem; }
+
+        /* Buttons & Links */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 12px;
+            font-size: 1.05rem;
+        }
+        .btn:hover { background-color: #b5952f; transform: translateY(-2px); }
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+        .btn-guide { background-color: var(--primary-color); color: white; }
+        .btn-guide:hover { background-color: #061528; }
+        .btn-complaint { background-color: #8B0000; color: white; }
+        .btn-complaint:hover { background-color: #5C0000; }
+
+        /* Zmanim Grid */
+        .zmanim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .zman-item {
+            background: var(--bg-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .zman-title { font-weight: 600; color: var(--primary-color); display: block; margin-bottom: 5px; font-size: 0.95rem; }
+        .zman-time { font-size: 1.3rem; color: #8B0000; font-weight: bold; }
+        .zman-date { font-size: 0.8rem; color: #666; display: block; margin-top: 3px; }
+
+        /* Tabs for Menu & Prep */
+        .tab-container { margin-top: 25px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn {
+            flex: 1; padding: 12px; font-weight: bold; border: none; cursor: pointer;
+            background-color: var(--border-color); color: var(--text-color); border-radius: 6px 6px 0 0;
+            font-size: 1.05rem; transition: background 0.3s;
+        }
+        .tab-btn:hover { background-color: #d1c8b4; }
+        .tab-btn.active { background-color: var(--primary-color); color: white; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .menu-day { margin-bottom: 1.5rem; padding: 15px; background: var(--bg-color); border-left: 5px solid var(--accent-color); border-radius: 0 6px 6px 0; }
+        .menu-day h4 { margin: 0 0 10px 0; color: var(--primary-color); font-size: 1.2rem; }
+        .menu-list { list-style-type: none; padding: 0; margin: 0; }
+        .menu-list li { margin-bottom: 6px; }
+        
+        .prep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .prep-list { background: var(--bg-color); padding: 15px; border-radius: 6px; border: 1px solid var(--border-color); }
+        .prep-list h4 { margin-top: 0; color: #8B0000; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .prep-list ul { padding-left: 20px; margin: 0; }
+
+        /* Amenities */
+        .wifi-box { 
+            background: #E8F0F8; 
+            border: 2px dashed var(--primary-color); 
+            padding: 1.5rem; 
+            text-align: center; 
+            border-radius: 8px; 
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: 1.3rem; 
+            color: var(--primary-color);
+        }
+
+        footer { text-align: center; padding: 2rem; font-size: 0.95rem; color: #777; border-top: 1px solid var(--border-color); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="Gemini_Generated_Image_wqbxi1wqbxi1wqbx.jpg" alt="Abraham Pesach Hotel 5786" class="logo">
+        <h1>Abraham Pesach Hotel 5786</h1>
+        <div class="tagline">Five-Star Service. Zero Chametz.</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="card" style="text-align: center;">
+            <p style="font-size: 1.1rem;">Welcome to our family retreat! Concierge Leah and the management team are thrilled to have you here. Please use this portal for all your holiday needs.</p>
+            <button class="btn btn-whatsapp" onclick="alert('Please ask an admin to add you to the \'Abraham Pesach Hotel 5786\' WhatsApp Chat to stay updated!')">📱 Join the Hotel WhatsApp Group</button>
+            <a href="https://asktherav.com/wp-content/uploads/2026/03/Day-to-Day-Pesach-5786.pdf" class="btn btn-guide" target="_blank">📖 View Day-by-Day Halachic Guide</a>
+        </div>
+
+        <div class="card">
+            <h2>Pesach Zmanim (Brooklyn, NY 11203)</h2>
+            <div class="zmanim-grid">
+                <div class="zman-item">
+                    <span class="zman-title">Sof Zman Krias Shema</span>
+                    <span class="zman-time">9:43 AM</span>
+                    <span class="zman-date">April 1 & 2</span>
+                </div>
+                <div class="zman-item">
+                    <span class="zman-title">End of Eating Chametz</span>
+                    <span class="zman-time">10:45 AM</span>
+                    <span class="zman-date">Wednesday, April 1</span>
+                </div>
+                <div class="zman-item">
+                    <span class="zman-title">Burn Chametz By</span>
+                    <span class="zman-time">11:49 AM</span>
+                    <span class="zman-date">Wednesday, April 1</span>
+                </div>
+                <div class="zman-item">
+                    <span class="zman-title">Candle Lighting (1st Night)</span>
+                    <span class="zman-time">7:03 PM</span>
+                    <span class="zman-date">Wednesday, April 1</span>
+                </div>
+                <div class="zman-item">
+                    <span class="zman-title">Candle Lighting (2nd Night)</span>
+                    <span class="zman-time">After 8:03 PM</span>
+                    <span class="zman-date">Thursday, April 2</span>
+                </div>
+                 <div class="zman-item">
+                    <span class="zman-title">Shabbos Candle Lighting</span>
+                    <span class="zman-time">7:05 PM</span>
+                    <span class="zman-date">Friday, April 3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Dining & Kitchen Operations</h2>
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab('menu')">🍽️ Dining Menu</button>
+                    <button class="tab-btn" onclick="openTab('prep')">🔪 Prep & Peeling</button>
+                </div>
+
+                <div id="menu" class="tab-content active">
+                    <h3>First Days</h3>
+                    <div class="menu-day">
+                        <h4>Seder 1</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Kayrah / Egg</li>
+                            <li><strong>Main:</strong> Pineapple Chicken & Pulled Beef</li>
+                            <li><strong>Sides:</strong> Mashed Potatoes, Zucchini & Onions, Applesauce Kugel</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>1st Day Lunch</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Red Pepper Salmon</li>
+                            <li><strong>Salads:</strong> Cucumber, Fresh, Beets</li>
+                            <li><strong>Main:</strong> Citrus Chicken & Brisket</li>
+                            <li><strong>Sides:</strong> Potato/Sweet Potato Squares, Carrot/Parsnip, Roasted Eggplant Kugel</li>
+                            <li><strong>Dessert:</strong> Mango Ices</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>Seder 2</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Kayrah / Egg</li>
+                            <li><strong>Main:</strong> Chicken & Potatoes, Pulled Beef</li>
+                            <li><strong>Sides:</strong> Mashed Potatoes, Tzimmis, Applesauce Kugel</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>2nd Day Lunch</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Lemon Salmon</li>
+                            <li><strong>Salads:</strong> Carrot, Fresh, Kolrahbi</li>
+                            <li><strong>Main:</strong> Stir Fry Chicken & Brisket</li>
+                            <li><strong>Sides:</strong> Onion Kugel, Roasted Butternut, Roasted Root Veggies Kugel</li>
+                            <li><strong>Dessert:</strong> Honeydew Ices</li>
+                        </ul>
+                    </div>
+
+                    <h3>Shabbos Chol Hamoed</h3>
+                    <div class="menu-day">
+                        <h4>Friday Night</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Tomato Sauce Salmon</li>
+                            <li><strong>Soup:</strong> Chicken Soup</li>
+                            <li><strong>Salads:</strong> Fresh, Carrots/Beet, Kolrabi</li>
+                            <li><strong>Main:</strong> Onion Chicken</li>
+                            <li><strong>Sides:</strong> Potato Kugel, Sweet Potato Squares, Spaghetti Squash Kugel</li>
+                            <li><strong>Dessert:</strong> Applesauce / Fruit</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>Shabbos Lunch</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Lemon Salmon</li>
+                            <li><strong>Salads:</strong> Fresh, "All Salads", Eggs</li>
+                            <li><strong>Main:</strong> Yapchik</li>
+                            <li><strong>Sides:</strong> Spaghetti Squash, Ratatouille</li>
+                            <li><strong>Dessert:</strong> Mango Ices</li>
+                        </ul>
+                    </div>
+
+                    <h3>Chol Hamoed Weekdays</h3>
+                    <div class="menu-day">
+                        <h4>Sunday</h4>
+                        <ul class="menu-list">
+                            <li><strong>Main:</strong> Salt Chicken</li>
+                            <li><strong>Sides:</strong> Scalloped Potatoes, Salad</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>Monday</h4>
+                        <ul class="menu-list">
+                            <li><strong>Soup:</strong> Butternut Soup</li>
+                            <li><strong>Main:</strong> Baby Chicken</li>
+                            <li><strong>Sides:</strong> Mashed Potatoes, Salad</li>
+                        </ul>
+                    </div>
+
+                    <h3>Second Days</h3>
+                    <div class="menu-day">
+                        <h4>Shvii Night</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Red Pepper Salmon</li>
+                            <li><strong>Soup:</strong> Chicken Soup</li>
+                            <li><strong>Salads:</strong> Fresh, Cucumber</li>
+                            <li><strong>Main:</strong> Applesauce Chicken & Chuck Eye</li>
+                            <li><strong>Sides:</strong> Mashed Potatoes, Sweet Potato Squares, Julienned Kugel</li>
+                            <li><strong>Dessert:</strong> Poached Pears</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4>Shvii Day</h4>
+                        <ul class="menu-list">
+                            <li><strong>Fish:</strong> Jalapeno Salmon</li>
+                            <li><strong>Soup:</strong> Chicken Soup / Butternut</li>
+                            <li><strong>Salads:</strong> Avo Jalapeno, Beet</li>
+                            <li><strong>Main:</strong> Wine Chicken & Brisket</li>
+                            <li><strong>Sides:</strong> Potato Squares, Ratatouille, Roasted Root Veggies Kugel</li>
+                            <li><strong>Dessert:</strong> Applesauce / Fruit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="prep" class="tab-content">
+                    <h3>Kitchen Task Force Assignments</h3>
+                    <div class="prep-grid">
+                        <div class="prep-list">
+                            <h4>General Prep</h4>
+                            <ul>
+                                <li>Almond butter & Roasted nuts</li>
+                                <li>Frozen fruit (mango/pineapple/bananas/honeydew)</li>
+                                <li>Smoothie pops & Grape juice ices</li>
+                                <li>Coffee</li>
+                                <li>Shmaltz</li>
+                                <li>Matza & Marror</li>
+                                <li>Chicken soup (incl. Soup for MIL)</li>
+                                <li>Applesauce</li>
+                                <li>Carmalized onions</li>
+                                <li>Potato zuzh</li>
+                                <li>Tomato sauce</li>
+                                <li>Eggs</li>
+                                <li>Chicken necks</li>
+                            </ul>
+                        </div>
+                        <div class="prep-list">
+                            <h4>Juice & Crack</h4>
+                            <ul>
+                                <li><strong>Juice:</strong> Lemons, Oranges, Limes</li>
+                                <li><strong>Crack:</strong> Almonds, Pecans, Walnuts</li>
+                            </ul>
+                        </div>
+                        <div class="prep-list">
+                            <h4>Peel Before</h4>
+                            <ul>
+                                <li>50 Apples</li>
+                                <li>5 Carrots, 2 Parsnips, 1 Beet</li>
+                                <li>1 Sweet Potato, 3 Onions</li>
+                                <li>1 Kolrahbi, 3 Zucchini</li>
+                                <li>Celery root, Turnip, Jalapeno</li>
+                            </ul>
+                        </div>
+                        <div class="prep-list">
+                            <h4>Peel Erev First Days</h4>
+                            <ul>
+                                <li>35 Potatoes, 8 Sweet Potatoes</li>
+                                <li>10 Carrots, 6 Parsnips, 8 Beets</li>
+                                <li>5 Zucchini, 6 Cucumbers</li>
+                                <li>Pineapple, 2 Celery root, Kolrahbi</li>
+                                <li>Red/Green Pepper, Jalapeno, Eggplant</li>
+                                <li>8 Pears, Butternut, Spaghetti squash</li>
+                            </ul>
+                        </div>
+                        <div class="prep-list">
+                            <h4>Peel Erev Second Days</h4>
+                            <ul>
+                                <li>20 Potatoes, 8 Sweet Potatoes</li>
+                                <li>6 Carrots, 4 Beets</li>
+                                <li>5 Zucchini, 3 Tomatoes</li>
+                                <li>Red Pepper, 3 Jalapeno</li>
+                                <li>8 Pears, Kolrahbi</li>
+                                <li>Spaghetti squash, Butternut squash</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Hotel Amenities</h2>
+            <h3>📶 Wi-Fi Access</h3>
+            <div class="wifi-box">
+                <strong>Network:</strong> FIOS-3HMNT<br>
+                <strong>Password:</strong> east54china495nut
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center; border-top: 4px solid #8B0000;">
+            <h2>Complaints Department</h2>
+            <p>Is your matzah too crunchy? Pillow not fluffy enough? Let management know.</p>
+            <button class="btn btn-complaint" onclick="fileComplaint()">File a Formal Complaint</button>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 5786 Abraham Pesach Hotel. Management reserves the right to assign dish duty to anyone who complains.
+    </footer>
+
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function fileComplaint() {
+            const complaints = [
+                "Thank you for your feedback. Your complaint has been filed in the circular bin (the trash).",
+                "Management is currently unavailable. Please direct all complaints to the kitchen sink.",
+                "Error 404: Sympathy not found. Please enjoy another slice of brisket.",
+                "Your complaint has been logged. Your designated punishment is leading the next round of Chad Gadya."
+            ];
+            const randomComplaint = complaints[Math.floor(Math.random() * complaints.length)];
+            alert(randomComplaint);
+        }
+    </script>
+</body>
+</html>
